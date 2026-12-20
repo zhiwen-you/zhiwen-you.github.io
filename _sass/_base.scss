@@ -789,6 +789,38 @@ footer.sticky-bottom {
         font-weight: bolder;
       }
 
+      .periodical.has-venue-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0.3rem 0 0.15rem;
+
+        .periodical-text {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+      }
+
+      .venue-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 7rem;
+        height: 2.25rem;
+        padding: 0.25rem 0.5rem;
+        background-color: #fff;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.4rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+        img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+      }
+
       .author {
         a {
           border-bottom: 1px dashed var(--global-theme-color);
