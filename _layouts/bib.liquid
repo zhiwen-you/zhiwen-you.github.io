@@ -176,8 +176,17 @@
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
-    <div class="periodical">
-      {{ periodical | strip }}
+    <div class="periodical{% if entry.venue_logo %} has-venue-logo{% endif %}">
+      {%- if entry.venue_logo -%}
+        <span class="venue-logo">
+          <img
+            src="{{ entry.venue_logo | prepend: '/assets/img/venue_logos/' | relative_url }}"
+            alt="{{ entry.booktitle | default: entry.journal | strip_html | escape }} logo"
+            loading="lazy"
+          >
+        </span>
+      {%- endif -%}
+      <span class="periodical-text">{{ periodical | strip }}</span>
     </div>
     <div class="periodical">
       {{ entry.note | strip }}
